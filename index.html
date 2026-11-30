@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEWS VIEW | Link Bio</title>
+  <meta name="description" content="NEWS VIEW - Broker khusus trading news & channel Telegram News View Live." />
+  <meta property="og:title" content="NEWS VIEW | Link Bio" />
+  <meta property="og:description" content="Broker khusus trading news & channel Telegram News View Live." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#05070d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305070d'/><text x='50' y='66' font-size='50' text-anchor='middle' fill='%23f5c542' font-family='Arial' font-weight='bold'>NV</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070d;
+      --card: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f4f6fb;
+      --muted: #9aa3b5;
+      --gold: #f5c542;
+      --gold2: #ff9f1c;
+      --green: #19d38a;
+      --red: #ff4d6d;
+      --blue: #2aabee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Background */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: -2;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    }
+    .glow { position: fixed; border-radius: 50%; filter: blur(110px); z-index: -1; opacity: .5; animation: float 14s ease-in-out infinite; }
+    .glow.g1 { width: 380px; height: 380px; background: var(--gold2); top: -120px; left: -100px; }
+    .glow.g2 { width: 420px; height: 420px; background: #1e5bff; bottom: -160px; right: -120px; animation-delay: -7s; }
+    @keyframes float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px, 30px); } }
+
+    canvas#chart { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 45vh; z-index: -1; opacity: .35; pointer-events: none; }
+
+    /* Ticker */
+    .ticker {
+      width: 100%;
+      background: rgba(0,0,0,.55);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      font-weight: 600;
+      position: sticky; top: 0; z-index: 5;
+    }
+    .ticker-track { display: inline-flex; gap: 38px; padding: 10px 0; animation: scroll 32s linear infinite; }
+    .ticker span { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); }
+    .ticker b { color: var(--text); }
+    .up { color: var(--green) !important; }
+    .down { color: var(--red) !important; }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Main */
+    main {
+      width: 100%;
+      max-width: 480px;
+      padding: 48px 20px 30px;
+      display: flex; flex-direction: column; align-items: center;
+      flex: 1;
+    }
+
+    .avatar-wrap { position: relative; margin-bottom: 18px; animation: pop .7s cubic-bezier(.2,1.4,.4,1) both; }
+    .avatar {
+      width: 112px; height: 112px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: radial-gradient(circle at 30% 25%, #1b2233, #070a12);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      font-weight: 900; font-size: 38px; letter-spacing: -1px;
+    }
+    .avatar::before {
+      content: ""; position: absolute; inset: -4px; border-radius: 50%;
+      background: conic-gradient(var(--gold), var(--gold2), var(--red), var(--blue), var(--green), var(--gold));
+      z-index: -1; animation: spin 6s linear infinite;
+    }
+    .avatar .nv { background: linear-gradient(135deg, var(--gold), var(--gold2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .live {
+      position: absolute; bottom: 2px; right: -6px;
+      background: var(--red); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: 1px;
+      padding: 4px 8px; border-radius: 999px; border: 3px solid var(--bg);
+      display: flex; align-items: center; gap: 5px;
+    }
+    .live i { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: blink 1.2s infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes blink { 50% { opacity: .2; } }
+    @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    h1 {
+      font-size: 30px; font-weight: 900; letter-spacing: 1px;
+      display: flex; align-items: center; gap: 8px;
+      animation: up .6s .1s both;
+    }
+    .verified { width: 22px; height: 22px; }
+    .tagline { color: var(--muted); text-align: center; font-size: 14.5px; line-height: 1.6; margin-top: 8px; max-width: 360px; animation: up .6s .2s both; }
+
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 18px 0 30px; animation: up .6s .3s both; }
+    .badge {
+      font-size: 12px; font-weight: 600; color: var(--text);
+      padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--border);
+    }
+
+    .links { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+
+    .link {
+      position: relative;
+      display: flex; align-items: center; gap: 14px;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 18px;
+      text-decoration: none; color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+      animation: up .6s both;
+    }
+    .link:nth-child(1) { animation-delay: .4s; }
+    .link:nth-child(2) { animation-delay: .5s; }
+    .link:hover { transform: translateY(-3px) scale(1.01); }
+    .link:active { transform: scale(.98); }
+    .link::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.18), transparent);
+      transform: skewX(-20deg);
+      animation: shine 3.5s ease-in-out infinite;
+    }
+    @keyframes shine { 0% { left: -120%; } 60%,100% { left: 160%; } }
+
+    .link.broker {
+      background: linear-gradient(135deg, rgba(245,197,66,.22), rgba(255,159,28,.08));
+      border-color: rgba(245,197,66,.55);
+      box-shadow: 0 0 0 0 rgba(245,197,66,.5);
+      animation: up .6s .4s both, pulse 2.4s 1.2s infinite;
+    }
+    .link.broker:hover { box-shadow: 0 14px 40px -10px rgba(245,197,66,.55); }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(245,197,66,.45); } 70% { box-shadow: 0 0 0 14px rgba(245,197,66,0); } 100% { box-shadow: 0 0 0 0 rgba(245,197,66,0); } }
+
+    .link.tg { border-color: rgba(42,171,238,.45); background: linear-gradient(135deg, rgba(42,171,238,.18), rgba(42,171,238,.04)); }
+    .link.tg:hover { box-shadow: 0 14px 40px -10px rgba(42,171,238,.55); }
+
+    .icon {
+      flex-shrink: 0; width: 50px; height: 50px; border-radius: 14px;
+      display: grid; place-items: center;
+    }
+    .broker .icon { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: #1a1200; }
+    .tg .icon { background: var(--blue); color: #fff; }
+    .icon svg { width: 26px; height: 26px; }
+
+    .txt { flex: 1; min-width: 0; }
+    .txt .title { font-weight: 800; font-size: 16px; letter-spacing: .4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .txt .sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .tag { font-size: 9.5px; font-weight: 800; letter-spacing: .8px; padding: 3px 7px; border-radius: 6px; }
+    .tag.hot { background: var(--red); color: #fff; }
+    .tag.free { background: var(--green); color: #00281a; }
+
+    .arrow { flex-shrink: 0; opacity: .7; transition: transform .25s; }
+    .link:hover .arrow { transform: translateX(4px); opacity: 1; }
+
+    .note {
+      margin-top: 28px; font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.6;
+      padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px dashed var(--border);
+      animation: up .6s .6s both;
+    }
+
+    footer { padding: 22px 0 28px; font-size: 12px; color: var(--muted); text-align: center; }
+    footer b { color: var(--gold); }
+
+    @keyframes up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 380px) {
+      h1 { font-size: 26px; }
+      .txt .title { font-size: 14.5px; }
+      .icon { width: 44px; height: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <canvas id="chart"></canvas>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <main>
+    <div class="avatar-wrap">
+      <div class="avatar"><span class="nv">NV</span></div>
+      <div class="live"><i></i>LIVE</div>
+    </div>
+
+    <h1>
+      NEWS VIEW
+      <svg class="verified" viewBox="0 0 24 24" aria-label="verified"><path fill="#2aabee" d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"/><path fill="#fff" d="M10.5 16.3l-3.8-3.8 1.4-1.4 2.4 2.4 5.4-5.4 1.4 1.4z"/></svg>
+    </h1>
+    <p class="tagline">Update berita ekonomi &amp; market terkini secara <b>real-time</b>. Trading news bareng komunitas 🚀</p>
+
+    <div class="badges">
+      <span class="badge">📰 Market News</span>
+      <span class="badge">📈 Forex &amp; Gold</span>
+      <span class="badge">⚡ Real-time</span>
+    </div>
+
+    <nav class="links">
+      <a class="link broker" href="https://cp2.aimsdagang.com/register?referral2=30099853" target="_blank" rel="noopener noreferrer">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
+        </div>
+        <div class="txt">
+          <div class="title">BROKER KHUSUS NEWS <span class="tag hot">HOT</span></div>
+          <div class="sub">Daftar akun trading sekarang</div>
+        </div>
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+
+      <a class="link tg" href="https://t.me/NewsViewLive" target="_blank" rel="noopener noreferrer">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+        </div>
+        <div class="txt">
+          <div class="title">NEWS VIEW <span class="tag free">FREE</span></div>
+          <div class="sub">Join channel Telegram @NewsViewLive</div>
+        </div>
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </nav>
+
+    <p class="note">⚠️ Trading mengandung risiko tinggi. Pastikan memahami risikonya &amp; gunakan dana yang siap Anda kelola.</p>
+  </main>
+
+  <footer>© <span id="year"></span> <b>NEWS VIEW</b> · All rights reserved</footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Ticker
+    const items = [
+      ["XAUUSD", "+0.84%", 1], ["EURUSD", "-0.12%", 0], ["GBPUSD", "+0.21%", 1], ["USDJPY", "-0.35%", 0],
+      ["US30", "+0.46%", 1], ["NAS100", "+0.92%", 1], ["OIL", "-0.58%", 0], ["BTCUSD", "+1.73%", 1],
+      ["NFP", "LIVE", 2], ["FOMC", "NEWS", 2], ["CPI", "UPDATE", 2]
+    ];
+    const html = items.map(([s, v, d]) =>
+      `<span><b>${s}</b><em class="${d === 1 ? "up" : d === 0 ? "down" : ""}" style="font-style:normal">${d === 1 ? "▲" : d === 0 ? "▼" : "●"} ${v}</em></span>`
+    ).join("");
+    document.getElementById("ticker").innerHTML = html + html;
+
+    // Animated chart background
+    const c = document.getElementById("chart");
+    const ctx = c.getContext("2d");
+    let w, h, pts = [];
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      w = c.clientWidth; h = c.clientHeight;
+      c.width = w * dpr; c.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pts = [];
+      let y = h * 0.6;
+      for (let x = 0; x <= w + 20; x += 14) {
+        y += (Math.random() - 0.48) * 22;
+        y = Math.max(h * 0.15, Math.min(h * 0.9, y));
+        pts.push({ x, y });
+      }
+    }
+    let offset = 0;
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      offset += 0.35;
+      if (offset >= 14) {
+        offset = 0;
+        pts.shift();
+        pts.forEach(p => p.x -= 14);
+        const last = pts[pts.length - 1];
+        let y = last.y + (Math.random() - 0.48) * 22;
+        y = Math.max(h * 0.15, Math.min(h * 0.9, y));
+        pts.push({ x: last.x + 14, y });
+      }
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, "rgba(245,197,66,0.45)");
+      grad.addColorStop(1, "rgba(245,197,66,0)");
+      ctx.beginPath();
+      pts.forEach((p, i) => i ? ctx.lineTo(p.x - offset, p.y) : ctx.moveTo(p.x - offset, p.y));
+      ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+      ctx.fillStyle = grad; ctx.fill();
+      ctx.beginPath();
+      pts.forEach((p, i) => i ? ctx.lineTo(p.x - offset, p.y) : ctx.moveTo(p.x - offset, p.y));
+      ctx.strokeStyle = "#f5c542"; ctx.lineWidth = 2; ctx.stroke();
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) draw();
+  </script>
+</body>
+</html>
