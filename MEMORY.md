@@ -17,6 +17,8 @@
 |------|--------|--------|
 | `index.html` | Dark iOS-style theme: glassmorphism, crimson glow, blur backdrop, spring animations | `42cbca8` |
 | `index.html` | Mobile responsive: `max-width: 100%`, smaller avatar/padding/font, safe-area insets | `42cbca8` |
+| `index.html` | Premium UI/UX: animated mesh gradient, floating crimson orbs, stronger glassmorphism, avatar glow, link hover glow | `388c9d4` |
+| `.clineignore` | Skip lockfiles, media, build artifacts untuk hemat token Cline | `ba4d155` |
 
 ## Pending Tasks
 - None currently
