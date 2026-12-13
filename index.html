@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="NEWS VIEW â€” Real-Time News Trading" />
   <meta name="twitter:description" content="Broker khusus trading news &amp; channel Telegram resmi NEWS VIEW." />
-  <meta property="twitter:image" content="https://nonovlt.github.io/news-view-bio/avatar-nv.jpg" />
+  <meta name="twitter:image" content="https://nonovlt.github.io/news-view-bio/avatar-nv.jpg" />
 
   <!-- Icons -->
   <link rel="icon" type="image/svg+xml" href="avatar-nv.svg" />
@@ -39,12 +39,17 @@
   <style>
     :root {
       --black: #040406;
+      --black-elevated: rgba(12, 12, 16, 0.64);
+      --black-hover: rgba(22, 22, 28, 0.78);
       --red: #e11d2e;
       --red-bright: #ff3344;
+      --red-deep: #8f0b18;
+      --red-glow: rgba(225, 29, 46, 0.52);
       --white: #ffffff;
       --ink: #f5f5f7;
       --muted: #a1a1aa;
       --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-border-strong: rgba(255, 255, 255, 0.30);
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
       --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -62,11 +67,13 @@
     }
 
     body {
+      min-height: 100vh;
       min-height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Outfit", system-ui, "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(110% 75% at 50% -10%, rgba(225, 29, 46, 0.24) 0%, transparent 70%),
+        radial-gradient(110% 75% at 50% -10%, rgba(225, 29, 46, 0.24) 0%, rgba(255, 255, 255, 0.04) 38%, transparent 70%),
+        radial-gradient(85% 65% at 85% 15%, rgba(255, 255, 255, 0.07) 0%, transparent 55%),
         var(--black);
       display: flex;
       flex-direction: column;
@@ -256,6 +263,40 @@
     .card > *:not(.card-sheen) {
       position: relative;
       z-index: 1;
+    }
+
+    .card-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.85px;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red-bright);
+      box-shadow: 0 0 10px var(--red-bright), 0 0 18px var(--red);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
     .share-btn {
       width: 38px;
       height: 38px;
@@ -359,6 +400,18 @@
       letter-spacing: 0.1px;
       animation: fadeUp 0.75s 0.18s var(--spring) both;
     }
+
+    .bio {
+      margin-top: 10px;
+      max-width: 295px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.86);
+      text-align: center;
+      animation: fadeUp 0.75s 0.22s var(--spring) both;
+    }
+
     /* =========================================================
        WIDGET HITUNG MUNDUR RILIS BERITA EKONOMI (iOS MODULE)
        ========================================================= */
@@ -389,6 +442,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
+    /* iOS Segmented Control Tabs */
     .widget-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -432,6 +486,7 @@
       outline-offset: 1px;
     }
 
+    /* Baris Info Event */
     .event-meta {
       display: flex;
       align-items: flex-start;
@@ -503,6 +558,7 @@
     .impact-bars span:nth-child(2) { height: 6.5px; }
     .impact-bars span:nth-child(3) { height: 9px; }
 
+    /* Kotak Digit Hitung Mundur */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -527,6 +583,28 @@
     .time-box.seconds {
       border-color: rgba(225, 29, 46, 0.34);
       background: linear-gradient(180deg, rgba(225, 29, 46, 0.2) 0%, rgba(8, 6, 8, 0.82) 100%);
+    }
+
+    .time-val {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-box.seconds .time-val {
+      color: #ff6b78;
+    }
+
+    .time-lbl {
+      margin-top: 3px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: rgba(255, 255, 255, 0.56);
+      text-transform: uppercase;
     }
 
     /* =========================================================
@@ -693,6 +771,32 @@
       display: block;
       margin-top: 2px;
       font-size: 12px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .secondary .label small {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .arrow {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      opacity: 0.78;
+      color: var(--white);
+      transition: transform 0.28s var(--bounce), opacity 0.25s ease;
+    }
+
+    .link:hover .arrow {
+      transform: translate(2.5px, -2.5px);
+      opacity: 1;
+    }
+
+    .secondary .arrow {
+      color: var(--red-bright);
+    }
+
     /* Footer */
     footer {
       margin-top: 18px;
@@ -834,6 +938,26 @@
         border-radius: 21px;
       }
 
+      .time-val {
+        font-size: 18px;
+      }
+
+      .link {
+        padding: 12px 13px 12px 12px;
+        border-radius: 19px;
+      }
+
+      .ic {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+      }
+
+      .label b {
+        font-size: 14px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -916,6 +1040,12 @@
           <path fill="url(#waveBlackFront)"
             d="M0,225 C360,295 540,155 720,225 C900,295 1080,155 1440,225 C1800,295 1980,155 2160,225 C2340,295 2520,155 2880,225 L2880,360 L0,360 Z" />
           <path fill="none" stroke="url(#frontCrestGlow)" stroke-width="2"
+            d="M0,225 C360,295 540,155 720,225 C900,295 1080,155 1440,225 C1800,295 1980,155 2160,225 C2340,295 2520,155 2880,225" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
   <!-- Konten Utama -->
   <main class="shell">
     <section class="card" id="glassCard" aria-label="Profil Resmi NEWS VIEW">
@@ -951,6 +1081,11 @@
           <path fill="#e11d2e"
             d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z" />
           <path fill="#ffffff" d="M10.5 16.3l-3.8-3.8 1.4-1.4 2.4 2.4 5.4-5.4 1.4 1.4z" />
+        </svg>
+      </h1>
+      <p class="handle">@NewsViewLive</p>
+      <p class="bio">Berita market &amp; ekonomi terkini.<br />Fokus eksekusi trading news, real-time.</p>
+
       <!-- Widget Hitung Mundur Jadwal Berita Ekonomi Utama -->
       <div class="news-widget" id="newsWidget" aria-label="Hitung mundur jadwal berita ekonomi utama">
         <div class="widget-tabs" role="tablist" aria-label="Filter rilis ekonomi">
@@ -988,6 +1123,9 @@
             <span class="time-val" id="cdSecs">00</span>
             <span class="time-lbl">Detik</span>
           </div>
+        </div>
+      </div>
+
       <!-- Tautan Utama -->
       <nav class="links" aria-label="Tautan resmi NEWS VIEW">
         <a class="link primary" href="https://cp2.aimsdagang.com/register?referral2=30099853" target="_blank"
@@ -1031,6 +1169,8 @@
           </svg>
         </a>
       </nav>
+    </section>
+
     <footer>
       Trading mengandung risiko. Kelola dana dengan bijak.<br />
       Â© <span id="y">2026</span> <b>NEWS VIEW</b> <span class="dot-sep">â€¢</span> Official Bio
@@ -1044,6 +1184,8 @@
       <polyline points="20 6 9 17 4 12" />
     </svg>
     <span id="toastText">Link bio berhasil disalin</span>
+  </div>
+
   <script>
     document.getElementById("y").textContent = new Date().getFullYear();
 
@@ -1110,6 +1252,7 @@
       { category: "CPI",  title: "US Consumer Price Index (CPI)", utc: "2027-12-10T13:30:00Z" }
     ];
 
+    // Cadangan otomatis untuk tahun 2028+ (Jumat pertama setiap bulan untuk NFP, dst.)
     function getFallbackRelease(category, nowMs) {
       const now = new Date(nowMs);
       let year = now.getUTCFullYear();
@@ -1128,6 +1271,26 @@
           { category: "NFP", title: "US Non-Farm Payrolls (NFP)", date: nfpDate },
           { category: "CPI", title: "US Consumer Price Index (CPI)", date: cpiDate },
           { category: "FOMC", title: "FOMC Interest Rate Decision", date: fomcDate }
+        ].filter(item => category === "ALL" || item.category === category);
+
+        candidates.sort((a, b) => a.date - b.date);
+        const found = candidates.find(item => item.date.getTime() + 15 * 60 * 1000 > nowMs);
+        if (found) return found;
+      }
+      return { category: "NFP", title: "US Non-Farm Payrolls (NFP)", date: new Date(nowMs + 86400000) };
+    }
+
+    function getNextRelease(category, nowMs) {
+      const LIVE_WINDOW_MS = 15 * 60 * 1000; // Tetap tampil 15 menit saat rilis berlangsung
+      const sorted = ECONOMIC_RELEASES
+        .filter(ev => category === "ALL" || ev.category === category)
+        .map(ev => ({ ...ev, date: new Date(ev.utc) }))
+        .sort((a, b) => a.date - b.date);
+
+      const upcoming = sorted.find(ev => ev.date.getTime() + LIVE_WINDOW_MS > nowMs);
+      return upcoming || getFallbackRelease(category, nowMs);
+    }
+
     function formatLocalSchedule(date) {
       try {
         const dateStr = new Intl.DateTimeFormat("id-ID", {
@@ -1180,6 +1343,7 @@
       }
 
       if (diffMs <= 0) {
+        // Sedang dalam jendela 15 menit saat rilis berita keluar
         newsWidget.classList.add("is-urgent");
         impactTextEl.textContent = "RILIS LIVE";
         cdDaysEl.textContent = "00";
@@ -1200,6 +1364,7 @@
       cdMinsEl.textContent = pad2(mins);
       cdSecsEl.textContent = pad2(secs);
 
+      // Mode siaga jika rilis kurang dari 24 jam
       if (diffMs <= 24 * 60 * 60 * 1000) {
         newsWidget.classList.add("is-urgent");
         impactTextEl.textContent = "SIAGA < 24J";
@@ -1212,6 +1377,20 @@
     tabButtons.forEach(btn => {
       btn.addEventListener("click", () => {
         tabButtons.forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        activeFilter = btn.dataset.filter || "ALL";
+        lastRenderedKey = "";
+        updateCountdown();
+      });
+    });
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
     // =========================================================
     // 2. KILAU KACA iOS MENGIKUTI KURSOR
     // =========================================================
@@ -1229,1248 +1408,6 @@
     // =========================================================
     // 3. FUNGSI SHARE & COPY LINK
     // =========================================================
-    const shareBtn = document.getElementById("shareBtn");
-    const toast = document.getElementById("toast");
-    const toastText = document.getElementById("toastText");
-    let toastTimer;
-
-    function showToast(msg) {
-      toastText.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
-    }
-
-    shareBtn.addEventListener("click", async () => {
-      const shareData = {
-        title: "NEWS VIEW",
-        text: "Broker khusus trading news & channel Telegram resmi NEWS VIEW.",
-        url: window.location.href
-      };
-      if (navigator.share) {
-        try {
-          await navigator.share(shareData);
-          return;
-        } catch (err) {
-          if (err.name === "AbortError") return;
-        }
-      }
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast("Link bio berhasil disalin");
-      } catch {
-        showToast("Salin link dari address bar browser");
-      }
-    });
-  </script>
-</body>
-
-</html>
-          b.classList.remove("active");
-          b.setAttribute("aria-selected", "false");
-        });
-        btn.classList.add("active");
-        btn.setAttribute("aria-selected", "true");
-        activeFilter = btn.dataset.filter || "ALL";
-        lastRenderedKey = "";
-        updateCountdown();
-      });
-    });
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-        ].filter(item => category === "ALL" || item.category === category);
-
-        candidates.sort((a, b) => a.date - b.date);
-        const found = candidates.find(item => item.date.getTime() + 15 * 60 * 1000 > nowMs);
-        if (found) return found;
-      }
-      return { category: "NFP", title: "US Non-Farm Payrolls (NFP)", date: new Date(nowMs + 86400000) };
-    }
-
-    function getNextRelease(category, nowMs) {
-      const LIVE_WINDOW_MS = 15 * 60 * 1000;
-      const sorted = ECONOMIC_RELEASES
-        .filter(ev => category === "ALL" || ev.category === category)
-        .map(ev => ({ ...ev, date: new Date(ev.utc) }))
-        .sort((a, b) => a.date - b.date);
-
-      const upcoming = sorted.find(ev => ev.date.getTime() + LIVE_WINDOW_MS > nowMs);
-      return upcoming || getFallbackRelease(category, nowMs);
-    }
-  </div>
-    </section>
-        </div>
-      </div>
-        </svg>
-      </h1>
-      <p class="handle">@NewsViewLive</p>
-      <p class="bio">Berita market &amp; ekonomi terkini.<br />Fokus eksekusi trading news, real-time.</p>
-            d="M0,225 C360,295 540,155 720,225 C900,295 1080,155 1440,225 C1800,295 1980,155 2160,225 C2340,295 2520,155 2880,225" />
-        </svg>
-      </div>
-    </div>
-  </div>
-      .time-val {
-        font-size: 18px;
-      }
-
-      .link {
-        padding: 12px 13px 12px 12px;
-        border-radius: 19px;
-      }
-
-      .ic {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-      }
-
-      .label b {
-        font-size: 14px;
-      }
-    }
-  </style>
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .secondary .label small {
-      color: rgba(255, 255, 255, 0.68);
-    }
-
-    .arrow {
-      flex-shrink: 0;
-      width: 18px;
-      height: 18px;
-      opacity: 0.78;
-      color: var(--white);
-      transition: transform 0.28s var(--bounce), opacity 0.25s ease;
-    }
-
-    .link:hover .arrow {
-      transform: translate(2.5px, -2.5px);
-      opacity: 1;
-    }
-
-    .secondary .arrow {
-      color: var(--red-bright);
-    }
-    .time-val {
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.5px;
-      color: var(--white);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .time-box.seconds .time-val {
-      color: #ff6b78;
-    }
-
-    .time-lbl {
-      margin-top: 3px;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      color: rgba(255, 255, 255, 0.56);
-      text-transform: uppercase;
-    }
-
-    .bio {
-      margin-top: 10px;
-      max-width: 295px;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.55;
-      color: rgba(255, 255, 255, 0.86);
-      text-align: center;
-      animation: fadeUp 0.75s 0.22s var(--spring) both;
-    }
-    }
-
-    .card-header {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.85px;
-      color: var(--white);
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--red-bright);
-      box-shadow: 0 0 10px var(--red-bright), 0 0 18px var(--red);
-      animation: pulseDot 2s ease-in-out infinite;
-    }
-    .share-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--white);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      transition: transform 0.25s var(--bounce), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .share-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.34);
-      transform: scale(1.06);
-      box-shadow: 0 8px 20px rgba(225, 29, 46, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    }
-
-    .share-btn:active {
-      transform: scale(0.90);
-    }
-
-    .share-btn svg {
-      width: 17px;
-      height: 17px;
-    }
-
-    /* Avatar */
-    .avatar-wrap {
-      position: relative;
-      margin-top: 2px;
-      animation: fadeUp 0.75s 0.08s var(--spring) both;
-    }
-
-    .avatar-ring {
-      position: absolute;
-      inset: -6px;
-      border-radius: 32px;
-      background: conic-gradient(
-        from 180deg at 50% 50%,
-        var(--red-bright),
-        rgba(255, 255, 255, 0.65),
-        #18181b,
-        var(--red),
-        var(--red-bright)
-      );
-      opacity: 0.45;
-      filter: blur(10px);
-      animation: spinGlow 9s linear infinite;
-    }
-
-    .avatar {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      border-radius: 26px;
-      padding: 3px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.75) 0%, var(--red-bright) 45%, #121216 100%);
-      box-shadow:
-        0 18px 38px -10px rgba(0, 0, 0, 0.85),
-        0 8px 24px -6px var(--red-glow);
-    }
-
-    .avatar img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border-radius: 23px;
-      object-fit: cover;
-      background: #070709;
-    }
-
-    /* Identitas Profil */
-    h1 {
-      margin-top: 14px;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      animation: fadeUp 0.75s 0.14s var(--spring) both;
-    }
-
-    h1 svg {
-      width: 19px;
-      height: 19px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 2px 8px rgba(225, 29, 46, 0.5));
-    }
-
-    .handle {
-      margin-top: 3px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      letter-spacing: 0.1px;
-      animation: fadeUp 0.75s 0.18s var(--spring) both;
-    }
-
-    .bio {
-      margin-top: 10px;
-      max-width: 295px;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.55;
-      color: rgba(255, 255, 255, 0.86);
-      text-align: center;
-      animation: fadeUp 0.75s 0.22s var(--spring) both;
-    }
-
-    /* =========================================================
-       WIDGET HITUNG MUNDUR RILIS BERITA EKONOMI (iOS MODULE)
-       ========================================================= */
-    .news-widget {
-      width: 100%;
-      margin-top: 18px;
-      margin-bottom: 16px;
-      padding: 14px;
-      border-radius: 24px;
-      background: linear-gradient(
-        155deg,
-        rgba(255, 255, 255, 0.08) 0%,
-        rgba(10, 10, 14, 0.76) 55%,
-        rgba(225, 29, 46, 0.10) 100%
-      );
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow:
-        0 14px 30px -12px rgba(0, 0, 0, 0.75),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      animation: fadeUp 0.75s 0.26s var(--spring) both;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .news-widget.is-urgent {
-      border-color: rgba(255, 51, 68, 0.48);
-      box-shadow:
-        0 14px 34px -10px rgba(225, 29, 46, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    }
-
-    .widget-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 3px;
-      border-radius: 13px;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 12px;
-    }
-
-    .tab-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.6);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      padding: 6px 4px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.25s var(--spring);
-    }
-
-    .tab-btn:hover {
-      color: var(--white);
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
-      color: var(--white);
-      box-shadow:
-        0 2px 8px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    }
-
-    .tab-btn:focus-visible {
-      outline: 2px solid var(--white);
-      outline-offset: 1px;
-    }
-
-    .event-meta {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 11px;
-    }
-
-    .event-title-group {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .event-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: -0.2px;
-      line-height: 1.3;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .event-schedule {
-      margin-top: 2px;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .impact-badge {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      background: rgba(225, 29, 46, 0.18);
-      color: #ff7a85;
-      border: 1px solid rgba(255, 51, 68, 0.35);
-    }
-
-    .news-widget.is-urgent .impact-badge {
-      background: var(--red);
-      color: var(--white);
-      border-color: rgba(255, 255, 255, 0.35);
-      box-shadow: 0 0 14px rgba(225, 29, 46, 0.65);
-    }
-
-    .impact-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 1.5px;
-      height: 9px;
-    }
-
-    .impact-bars span {
-      width: 2px;
-      background: currentColor;
-      border-radius: 1px;
-    }
-
-    .impact-bars span:nth-child(1) { height: 4px; }
-    .impact-bars span:nth-child(2) { height: 6.5px; }
-    .impact-bars span:nth-child(3) { height: 9px; }
-
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .time-box {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 4px 8px;
-      border-radius: 15px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(5, 5, 8, 0.72) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        0 6px 14px -6px rgba(0, 0, 0, 0.65);
-    }
-
-    .time-box.seconds {
-      border-color: rgba(225, 29, 46, 0.34);
-      background: linear-gradient(180deg, rgba(225, 29, 46, 0.2) 0%, rgba(8, 6, 8, 0.82) 100%);
-    }
-
-    .time-val {
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.5px;
-      color: var(--white);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .time-box.seconds .time-val {
-      color: #ff6b78;
-    }
-
-    .time-lbl {
-      margin-top: 3px;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      color: rgba(255, 255, 255, 0.56);
-      text-transform: uppercase;
-    }
-
-    /* =========================================================
-       TOMBOL TAUTAN — TACTILE iOS BUTTONS
-       ========================================================= */
-    .links {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .link {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      padding: 13px 16px 13px 14px;
-      border-radius: 22px;
-      text-decoration: none;
-      overflow: hidden;
-      transition:
-        transform 0.32s var(--bounce),
-        box-shadow 0.3s ease,
-        border-color 0.3s ease,
-        background 0.3s ease;
-      animation: fadeUp 0.75s var(--spring) both;
-    }
-
-    .link:nth-child(1) { animation-delay: 0.32s; }
-    .link:nth-child(2) { animation-delay: 0.40s; }
-
-    .link:hover {
-      transform: translateY(-2.5px) scale(1.012);
-    }
-
-    .link:active {
-      transform: scale(0.965);
-    }
-
-    .link:focus-visible,
-    .share-btn:focus-visible {
-      outline: 2px solid var(--white);
-      outline-offset: 3px;
-    }
-
-    .link.primary {
-      color: var(--white);
-      background: linear-gradient(135deg, #ff2e40 0%, #d81324 55%, #8f0915 100%);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      box-shadow:
-        0 16px 34px -10px rgba(225, 29, 46, 0.72),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
-    }
-
-    .link.primary:hover {
-      box-shadow:
-        0 22px 42px -10px rgba(255, 46, 64, 0.88),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.5);
-      border-color: rgba(255, 255, 255, 0.5);
-    }
-
-    .link.primary::after {
-      content: """";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        110deg,
-        transparent 25%,
-        rgba(255, 255, 255, 0.32) 50%,
-        transparent 75%
-      );
-      transform: translateX(-140%);
-      transition: transform 0.75s var(--spring);
-      pointer-events: none;
-    }
-
-    .link.primary:hover::after {
-      transform: translateX(140%);
-    }
-
-    .link.secondary {
-      color: var(--white);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow:
-        0 12px 26px -10px rgba(0, 0, 0, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
-
-    .link.secondary:hover {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.17) 0%, rgba(225, 29, 46, 0.12) 100%);
-      border-color: rgba(255, 255, 255, 0.34);
-      box-shadow:
-        0 16px 32px -10px rgba(0, 0, 0, 0.75),
-        0 6px 20px -8px rgba(225, 29, 46, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.32);
-    }
-
-    .ic {
-      flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      transition: transform 0.3s var(--bounce);
-    }
-
-    .link:hover .ic {
-      transform: scale(1.06);
-    }
-
-    .primary .ic {
-      background: rgba(0, 0, 0, 0.26);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: var(--white);
-    }
-
-    .secondary .ic {
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      color: var(--white);
-    }
-
-    .ic svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .label {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .title-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .label b {
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-      color: var(--white);
-    }
-
-    .tag {
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.65px;
-      padding: 2.5px 7px;
-      border-radius: 6px;
-      background: var(--white);
-      color: var(--black);
-      text-transform: uppercase;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-    }
-
-    .label small {
-      display: block;
-      margin-top: 2px;
-      font-size: 12px;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .secondary .label small {
-      color: rgba(255, 255, 255, 0.68);
-    }
-
-    .arrow {
-      flex-shrink: 0;
-      width: 18px;
-      height: 18px;
-      opacity: 0.78;
-      color: var(--white);
-      transition: transform 0.28s var(--bounce), opacity 0.25s ease;
-    }
-
-    .link:hover .arrow {
-      transform: translate(2.5px, -2.5px);
-      opacity: 1;
-    }
-
-    .secondary .arrow {
-      color: var(--red-bright);
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 18px;
-      padding: 0 12px;
-      font-size: 11.5px;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.52);
-      text-align: center;
-      line-height: 1.6;
-      animation: fadeUp 0.75s 0.46s var(--spring) both;
-    }
-
-    footer b {
-      color: var(--white);
-      font-weight: 600;
-      letter-spacing: 0.4px;
-    }
-
-    footer .dot-sep {
-      color: var(--red-bright);
-      margin: 0 4px;
-    }
-
-    /* =========================================================
-       iOS DYNAMIC PILL TOAST
-       ========================================================= */
-    .toast {
-      position: fixed;
-      top: max(18px, env(safe-area-inset-top));
-      left: 50%;
-      z-index: 50;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--white);
-      background: rgba(12, 12, 16, 0.88);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow:
-        0 14px 34px rgba(0, 0, 0, 0.75),
-        0 0 20px rgba(225, 29, 46, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      opacity: 0;
-      pointer-events: none;
-      transform: translate3d(-50%, -24px, 0) scale(0.92);
-      transition: opacity 0.3s ease, transform 0.4s var(--bounce);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translate3d(-50%, 0, 0) scale(1);
-    }
-
-    .toast-icon {
-      width: 16px;
-      height: 16px;
-      color: var(--red-bright);
-      flex-shrink: 0;
-    }
-
-    @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes pulseDot {
-      0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 0.45;
-        transform: scale(0.82);
-      }
-    }
-
-    @keyframes spinGlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .card {
-        padding: 18px 16px 20px;
-        border-radius: 30px;
-      }
-
-      .avatar {
-        width: 86px;
-        height: 86px;
-        border-radius: 23px;
-      }
-
-      .avatar img {
-        border-radius: 20px;
-      }
-
-      h1 {
-        font-size: 21.5px;
-      }
-
-      .bio {
-        font-size: 13.5px;
-      }
-
-      .news-widget {
-        padding: 12px;
-        border-radius: 21px;
-      }
-
-      .time-val {
-        font-size: 18px;
-      }
-
-      .link {
-        padding: 12px 13px 12px 12px;
-        border-radius: 19px;
-      }
-
-      .ic {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-      }
-
-      .label b {
-        font-size: 14px;
-      }
-    }
-  </style>
-
-</head>
-
-<body>
-  <!-- Latar Belakang Gelombang Air Merah - Putih - Hitam -->
-  <div class="water-stage" aria-hidden="true">
-    <div class="caustic-glow caustic-red"></div>
-    <div class="caustic-glow caustic-white"></div>
-    <div class="caustic-glow caustic-bottom"></div>
-
-    <!-- Kilau Gelombang Atas -->
-    <div class="top-wave">
-      <svg viewBox="0 0 2880 220" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="topWaveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#e11d2e" stop-opacity="0.28" />
-            <stop offset="65%" stop-color="#ffffff" stop-opacity="0.06" />
-            <stop offset="100%" stop-color="#040406" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <path fill="url(#topWaveGrad)"
-          d="M0,0 L2880,0 L2880,115 C2520,175 2340,45 2160,115 C1980,185 1800,45 1440,115 C1080,185 900,45 720,115 C540,185 360,45 0,115 Z" />
-      </svg>
-    </div>
-
-    <!-- Tiga Lapis Gelombang Air Utama -->
-    <div class="waves-container">
-      <div class="wave-track wave-back">
-        <svg viewBox="0 0 2880 360" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="waveRedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#ff2e40" stop-opacity="0.45" />
-              <stop offset="45%" stop-color="#b80d1d" stop-opacity="0.32" />
-              <stop offset="100%" stop-color="#040406" stop-opacity="0.95" />
-            </linearGradient>
-          </defs>
-          <path fill="url(#waveRedGrad)"
-            d="M0,130 C360,235 540,35 720,130 C900,225 1080,35 1440,130 C1800,225 1980,35 2160,130 C2340,225 2520,35 2880,130 L2880,360 L0,360 Z" />
-        </svg>
-      </div>
-
-      <div class="wave-track wave-mid">
-        <svg viewBox="0 0 2880 360" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="waveWhiteFill" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
-              <stop offset="40%" stop-color="#ffffff" stop-opacity="0.05" />
-              <stop offset="100%" stop-color="#040406" stop-opacity="0.92" />
-            </linearGradient>
-            <linearGradient id="waveWhiteRim" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12" />
-              <stop offset="25%" stop-color="#ffffff" stop-opacity="0.48" />
-              <stop offset="50%" stop-color="#ff3344" stop-opacity="0.42" />
-              <stop offset="75%" stop-color="#ffffff" stop-opacity="0.48" />
-              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.12" />
-            </linearGradient>
-          </defs>
-          <path fill="url(#waveWhiteFill)"
-            d="M0,175 C360,85 540,265 720,175 C900,85 1080,265 1440,175 C1800,85 1980,265 2160,175 C2340,85 2520,265 2880,175 L2880,360 L0,360 Z" />
-          <path fill="none" stroke="url(#waveWhiteRim)" stroke-width="2.2"
-            d="M0,175 C360,85 540,265 720,175 C900,85 1080,265 1440,175 C1800,85 1980,265 2160,175 C2340,85 2520,265 2880,175" />
-        </svg>
-      </div>
-
-      <div class="wave-track wave-front">
-        <svg viewBox="0 0 2880 360" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="waveBlackFront" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#14070a" stop-opacity="0.88" />
-              <stop offset="35%" stop-color="#070709" stop-opacity="0.96" />
-              <stop offset="100%" stop-color="#040406" stop-opacity="1" />
-            </linearGradient>
-            <linearGradient id="frontCrestGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#e11d2e" stop-opacity="0.3" />
-              <stop offset="30%" stop-color="#ffffff" stop-opacity="0.35" />
-              <stop offset="50%" stop-color="#ff3344" stop-opacity="0.65" />
-              <stop offset="80%" stop-color="#ffffff" stop-opacity="0.35" />
-              <stop offset="100%" stop-color="#e11d2e" stop-opacity="0.3" />
-            </linearGradient>
-          </defs>
-          <path fill="url(#waveBlackFront)"
-            d="M0,225 C360,295 540,155 720,225 C900,295 1080,155 1440,225 C1800,295 1980,155 2160,225 C2340,295 2520,155 2880,225 L2880,360 L0,360 Z" />
-          <path fill="none" stroke="url(#frontCrestGlow)" stroke-width="2"
-            d="M0,225 C360,295 540,155 720,225 C900,295 1080,155 1440,225 C1800,295 1980,155 2160,225 C2340,295 2520,155 2880,225" />
-        </svg>
-      </div>
-    </div>
-  </div>
-
-  <!-- Konten Utama -->
-  <main class="shell">
-    <section class="card" id="glassCard" aria-label="Profil Resmi NEWS VIEW">
-      <div class="card-sheen" aria-hidden="true"></div>
-
-      <div class="card-header">
-        <div class="status-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          REAL-TIME NEWS TRADING
-        </div>
-
-        <button type="button" class="share-btn" id="shareBtn" aria-label="Bagikan halaman NEWS VIEW" title="Bagikan link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-            <polyline points="16 6 12 2 8 6" />
-            <line x1="12" y1="2" x2="12" y2="15" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="avatar-wrap">
-        <div class="avatar-ring" aria-hidden="true"></div>
-        <div class="avatar">
-          <img src="avatar-nv.svg" onerror="this.onerror=null;this.src='avatar-nv.jpg';" alt="Logo NEWS VIEW" width="96"
-            height="96" fetchpriority="high" decoding="sync" />
-        </div>
-      </div>
-
-      <h1>
-        NEWS VIEW
-        <svg viewBox="0 0 24 24" role="img" aria-label="Terverifikasi">
-          <path fill="#e11d2e"
-            d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z" />
-          <path fill="#ffffff" d="M10.5 16.3l-3.8-3.8 1.4-1.4 2.4 2.4 5.4-5.4 1.4 1.4z" />
-        </svg>
-      </h1>
-      <p class="handle">@NewsViewLive</p>
-      <p class="bio">Berita market &amp; ekonomi terkini.<br />Fokus eksekusi trading news, real-time.</p>
-
-      <!-- Widget Hitung Mundur Jadwal Berita Ekonomi Utama -->
-      <div class="news-widget" id="newsWidget" aria-label="Hitung mundur jadwal berita ekonomi utama">
-        <div class="widget-tabs" role="tablist" aria-label="Filter rilis ekonomi">
-          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-filter="ALL">TERDEKAT</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="NFP">NFP</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="FOMC">FOMC</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="CPI">CPI</button>
-        </div>
-
-        <div class="event-meta">
-          <div class="event-title-group">
-            <div class="event-name" id="eventName">US Non-Farm Payrolls (NFP)</div>
-            <div class="event-schedule" id="eventSchedule">Memuat jadwal rilis...</div>
-          </div>
-          <span class="impact-badge" id="impactBadge">
-            <span class="impact-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span id="impactText">HIGH IMPACT</span>
-          </span>
-        </div>
-
-        <div class="countdown-grid" aria-live="off">
-          <div class="time-box">
-            <span class="time-val" id="cdDays">00</span>
-            <span class="time-lbl">Hari</span>
-          </div>
-          <div class="time-box">
-            <span class="time-val" id="cdHours">00</span>
-            <span class="time-lbl">Jam</span>
-          </div>
-          <div class="time-box">
-            <span class="time-val" id="cdMins">00</span>
-            <span class="time-lbl">Menit</span>
-          </div>
-          <div class="time-box seconds">
-            <span class="time-val" id="cdSecs">00</span>
-            <span class="time-lbl">Detik</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tautan Utama -->
-      <nav class="links" aria-label="Tautan resmi NEWS VIEW">
-        <a class="link primary" href="https://cp2.aimsdagang.com/register?referral2=30099853" target="_blank"
-          rel="noopener noreferrer">
-          <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <polyline points="3 17 9 11 13 15 21 7" />
-              <polyline points="15 7 21 7 21 13" />
-            </svg>
-          </span>
-          <span class="label">
-            <span class="title-row">
-              <b>BROKER KHUSUS NEWS</b>
-              <span class="tag">Utama</span>
-            </span>
-            <small>Daftar akun trading resmi</small>
-          </span>
-          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="7" y1="17" x2="17" y2="7" />
-            <polyline points="8 7 17 7 17 16" />
-          </svg>
-        </a>
-
-        <a class="link secondary" href="https://t.me/+tc9xrtonIx1kYTU1" target="_blank" rel="noopener noreferrer">
-          <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
-            </svg>
-          </span>
-          <span class="label">
-            <b>NEWS VIEW</b>
-            <small>Gabung Channel Telegram</small>
-          </span>
-          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="7" y1="17" x2="17" y2="7" />
-            <polyline points="8 7 17 7 17 16" />
-          </svg>
-        </a>
-      </nav>
-    </section>
-
-    <footer>
-      Trading mengandung risiko. Kelola dana dengan bijak.<br />
-      © <span id="y">2026</span> <b>NEWS VIEW</b> <span class="dot-sep">•</span> Official Bio
-    </footer>
-  </main>
-
-  <!-- iOS Dynamic Pill Notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-    <span id="toastText">Link bio berhasil disalin</span>
-  </div>
-
-  <script>
-    document.getElementById("y").textContent = new Date().getFullYear();
-
-    const ECONOMIC_RELEASES = [
-      { category: "FOMC", title: "FOMC Meeting Minutes", utc: "2026-12-30T19:00:00Z" },
-      { category: "NFP",  title: "US Non-Farm Payrolls (NFP)", utc: "2027-01-08T13:30:00Z" },
-      { category: "CPI",  title: "US Consumer Price Index (CPI)", utc: "2027-01-13T13:30:00Z" },
-      { category: "FOMC", title: "FOMC Interest Rate Decision", utc: "2027-01-27T19:00:00Z" },
-      { category: "NFP",  title: "US Non-Farm Payrolls (NFP)", utc: "2027-02-05T13:30:00Z" },
-      { category: "CPI",  title: "US Consumer Price Index (CPI)", utc: "2027-02-11T13:30:00Z" },
-      { category: "NFP",  title: "US Non-Farm Payrolls (NFP)", utc: "2027-03-05T13:30:00Z" },
-      { category: "CPI",  title: "US Consumer Price Index (CPI)", utc: "2027-03-10T13:30:00Z" },
-      { category: "FOMC", title: "FOMC Interest Rate Decision", utc: "2027-03-17T18:00:00Z" },
-      { category: "NFP",  title: "US Non-Farm Payrolls (NFP)", utc: "2027-04-02T12:30:00Z" },
-      { category: "CPI",  title: "US Consumer Price Index (CPI)", utc: "2027-04-13T12:30:00Z" },
-      { category: "FOMC", title: "FOMC Interest Rate Decision", utc: "2027-04-28T18:00:00Z" },
-      { category: "NFP",  title: "US Non-Farm Payrolls (NFP)", utc: "2027-05-07T12:30:00Z" },
-      { category: "CPI",  title: "US Consumer Price Index (CPI)", utc: "2027-05-12T12:30:00Z" },
-      { category: "NFP",  title: "US Non-Farm Payrolls (NFP)", utc: "2027-06-04T12:30:00Z" },
-      { category: "FOMC", title: "FOMC Interest Rate Decision", utc: "2027-06-09T18:00:00Z" },
-      { category: "CPI",  title: "US Consumer Price Index (CPI)", utc: "2027-06-10T12:30:00Z" },
-      { category: "NFP",  title: "US Non-Farm Payrolls (NFP)", utc: "2027-07-02T12:30:00Z" },
-      { category: "CPI",  title: "US Consumer Price Index (CPI)", utc: "2027-07-14T12:30:00Z" },
-      { category: "FOMC", title: "FOMC Interest Rate Decision", utc: "2027-07-28T18:00:00Z" },
-      { category: "NFP",  title: "US Non-Farm Payrolls (NFP)", utc: "2027-08-06T12:30:00Z" },
-      { category: "CPI",  title: "US Consumer Price Index (CPI)", utc: "2027-08-11T12:30:00Z" },
-      { category: "NFP",  title: "US Non-Farm Payrolls (NFP)", utc: "2027-09-03T12:30:00Z" },
-      { category: "CPI",  title: "US Consumer Price Index (CPI)", utc: "2027-09-14T12:30:00Z" },
-      { category: "FOMC", title: "FOMC Interest Rate Decision", utc: "2027-09-15T18:00:00Z" },
-      { category: "NFP",  title: "US Non-Farm Payrolls (NFP)", utc: "2027-10-08T12:30:00Z" },
-      { category: "CPI",  title: "US Consumer Price Index (CPI)", utc: "2027-10-14T12:30:00Z" },
-      { category: "NFP",  title: "US Non-Farm Payrolls (NFP)", utc: "2027-11-05T12:30:00Z" },
-      { category: "CPI",  title: "US Consumer Price Index (CPI)", utc: "2027-11-10T13:30:00Z" },
-      { category: "FOMC", title: "FOMC Interest Rate Decision", utc: "2027-11-17T19:00:00Z" },
-      { category: "NFP",  title: "US Non-Farm Payrolls (NFP)", utc: "2027-12-03T13:30:00Z" },
-      { category: "CPI",  title: "US Consumer Price Index (CPI)", utc: "2027-12-10T13:30:00Z" }
-    ];
-
-    function getFallbackRelease(category, nowMs) {
-      const now = new Date(nowMs);
-      let year = now.getUTCFullYear();
-      let month = now.getUTCMonth();
-      for (let i = 0; i < 14; i++) {
-        const m = (month + i) % 12;
-        const y = year + Math.floor((month + i) / 12);
-        const firstDay = new Date(Date.UTC(y, m, 1));
-        const fridayOffset = (5 - firstDay.getUTCDay() + 7) % 7;
-        const nfpDate = new Date(Date.UTC(y, m, 1 + fridayOffset, 13, 30, 0));
-        const cpiDate = new Date(Date.UTC(y, m, 12, 13, 30, 0));
-        const fomcDate = new Date(Date.UTC(y, m, 18, 19, 0, 0));
-        const candidates = [
-          { category: "NFP", title: "US Non-Farm Payrolls (NFP)", date: nfpDate },
-          { category: "CPI", title: "US Consumer Price Index (CPI)", date: cpiDate },
-          { category: "FOMC", title: "FOMC Interest Rate Decision", date: fomcDate }
-        ].filter(item => category === "ALL" || item.category === category);
-        candidates.sort((a, b) => a.date - b.date);
-        const found = candidates.find(item => item.date.getTime() + 15 * 60 * 1000 > nowMs);
-        if (found) return found;
-      }
-      return { category: "NFP", title: "US Non-Farm Payrolls (NFP)", date: new Date(nowMs + 86400000) };
-    }
-
-    function getNextRelease(category, nowMs) {
-      const LIVE_WINDOW_MS = 15 * 60 * 1000;
-      const sorted = ECONOMIC_RELEASES
-        .filter(ev => category === "ALL" || ev.category === category)
-        .map(ev => ({ ...ev, date: new Date(ev.utc) }))
-        .sort((a, b) => a.date - b.date);
-      const upcoming = sorted.find(ev => ev.date.getTime() + LIVE_WINDOW_MS > nowMs);
-      return upcoming || getFallbackRelease(category, nowMs);
-    }
-
-    function formatLocalSchedule(date) {
-      try {
-        const dateStr = new Intl.DateTimeFormat("id-ID", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(date);
-        const timeStr = new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false, timeZoneName: "short" }).format(date);
-        return ${dateStr} • ;
-      } catch {
-        return date.toUTCString().replace(":00 GMT", " UTC");
-      }
-    }
-
-    const newsWidget = document.getElementById("newsWidget");
-    const eventNameEl = document.getElementById("eventName");
-    const eventScheduleEl = document.getElementById("eventSchedule");
-    const impactTextEl = document.getElementById("impactText");
-    const cdDaysEl = document.getElementById("cdDays");
-    const cdHoursEl = document.getElementById("cdHours");
-    const cdMinsEl = document.getElementById("cdMins");
-    const cdSecsEl = document.getElementById("cdSecs");
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    let activeFilter = "ALL";
-    let lastRenderedKey = "";
-
-    function pad2(num) {
-      return String(Math.max(0, num)).padStart(2, "0");
-    }
-
-    function updateCountdown() {
-      const nowMs = Date.now();
-      const target = getNextRelease(activeFilter, nowMs);
-      const diffMs = target.date.getTime() - nowMs;
-      const renderKey = ${target.category}-;
-      if (renderKey !== lastRenderedKey) {
-        eventNameEl.textContent = target.title;
-        eventScheduleEl.textContent = formatLocalSchedule(target.date);
-        lastRenderedKey = renderKey;
-      }
-      if (diffMs <= 0) {
-        newsWidget.classList.add("is-urgent");
-        impactTextEl.textContent = "RILIS LIVE";
-        cdDaysEl.textContent = "00";
-        cdHoursEl.textContent = "00";
-        cdMinsEl.textContent = "00";
-        cdSecsEl.textContent = "00";
-        return;
-      }
-      const totalSecs = Math.floor(diffMs / 1000);
-      const days = Math.floor(totalSecs / 86400);
-      const hours = Math.floor((totalSecs % 86400) / 3600);
-      const mins = Math.floor((totalSecs % 3600) / 60);
-      const secs = totalSecs % 60;
-      cdDaysEl.textContent = pad2(days);
-      cdHoursEl.textContent = pad2(hours);
-      cdMinsEl.textContent = pad2(mins);
-      cdSecsEl.textContent = pad2(secs);
-      if (diffMs <= 24 * 60 * 60 * 1000) {
-        newsWidget.classList.add("is-urgent");
-        impactTextEl.textContent = "SIAGA < 24J";
-      } else {
-        newsWidget.classList.remove("is-urgent");
-        impactTextEl.textContent = "HIGH IMPACT";
-      }
-    }
-
-    tabButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        tabButtons.forEach(b => {
-          b.classList.remove("active");
-          b.setAttribute("aria-selected", "false");
-        });
-        btn.classList.add("active");
-        btn.setAttribute("aria-selected", "true");
-        activeFilter = btn.dataset.filter || "ALL";
-        lastRenderedKey = "";
-        updateCountdown();
-      });
-    });
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    const glassCard = document.getElementById("glassCard");
-    if (glassCard && window.matchMedia("(pointer: fine)").matches) {
-      glassCard.addEventListener("pointermove", (e) => {
-        const rect = glassCard.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        glassCard.style.setProperty("--mx", ${x.toFixed(1)}%);
-        glassCard.style.setProperty("--my", ${y.toFixed(1)}%);
-      });
-    }
-
     const shareBtn = document.getElementById("shareBtn");
     const toast = document.getElementById("toast");
     const toastText = document.getElementById("toastText");
