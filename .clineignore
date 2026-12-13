@@ -1,0 +1,47 @@
+# Dependencies & Package Managers
+node_modules/
+vendor/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Build & Output Artifacts
+dist/
+build/
+out/
+.next/
+.nuxt/
+.pio/
+target/
+coverage/
+
+# Heavy Lockfiles & Minified Files (Boros Token)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+composer.lock
+*.min.js
+*.min.css
+*.map
+
+# Git, Logs, Cache & Secrets
+.git/
+.cache/
+*.log
+.env
+.env.*
+
+# Binary & Media Assets
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.svg
+*.mp4
+*.mp3
+*.pdf
+*.zip
+*.bin
+*.exe
