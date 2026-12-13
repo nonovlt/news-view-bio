@@ -38,16 +38,18 @@
 
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #121216;
-      --surface-hover: #18181e;
+      --bg: #000000;
+      --bg-depth: #0a0a0a;
+      --surface: rgba(18, 18, 22, 0.6);
+      --surface-hover: rgba(28, 28, 34, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-hover: rgba(255, 255, 255, 0.22);
       --red: #e11d2e;
       --red-bright: #ff3b4c;
-      --red-glow: rgba(225, 29, 46, 0.35);
-      --ink: #f4f4f6;
-      --muted: #9898a6;
-      --line: rgba(255, 255, 255, 0.08);
-      --line-hover: rgba(225, 29, 46, 0.5);
+      --red-glow: rgba(225, 29, 46, 0.45);
+      --ink: #f5f5f7;
+      --muted: #a1a1aa;
+      --line: rgba(255, 255, 255, 0.10);
     }
 
     * {
@@ -64,7 +66,7 @@
     body {
       min-height: 100vh;
       min-height: 100dvh;
-      font-family: "Outfit", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Outfit", system-ui, "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
       background: var(--bg);
       display: flex;
@@ -75,166 +77,174 @@
       overflow-x: hidden;
     }
 
-    /* Ambient crimson glow + subtle terminal grid matching NV logo */
+    /* iOS-style ambient depth: deep black with crimson radial glow + soft vignette */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(640px 420px at 50% -80px, rgba(225, 29, 46, 0.22), transparent 70%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px;
-      mask-image: radial-gradient(ellipse 90% 70% at 50% 15%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 15%, #000 35%, transparent 100%);
+        radial-gradient(800px 500px at 50% -10%, rgba(225, 29, 46, 0.18), transparent 55%),
+        radial-gradient(600px 400px at 20% 30%, rgba(225, 29, 46, 0.10), transparent 60%),
+        radial-gradient(500px 300px at 90% 80%, rgba(225, 29, 46, 0.08), transparent 50%);
+      mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, #000 30%, transparent 100%);
       z-index: -1;
       pointer-events: none;
     }
 
-    /* Share button */
+    /* Share button — iOS glass */
     .top-bar {
       width: 100%;
       max-width: 420px;
-      padding: 18px 20px 0;
+      padding: 16px 16px 0;
       display: flex;
       justify-content: flex-end;
     }
 
     .share-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: rgba(18, 18, 22, 0.75);
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: var(--surface);
+      backdrop-filter: blur(12px) saturate(1.2);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
       color: var(--muted);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.15s;
+      transition: all 0.2s ease;
     }
 
     .share-btn:hover {
-      color: var(--ink);
-      border-color: var(--line-hover);
+      border-color: var(--glass-border-hover);
       background: var(--surface-hover);
+      color: var(--ink);
     }
 
     .share-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.92);
     }
 
     .share-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
     }
 
-    main {
+    /* Main card container — iOS glass card */
+    .card {
       width: 100%;
-      max-width: 420px;
-      padding: clamp(20px, 5svh, 52px) 20px 24px;
+      max-width: 380px;
+      padding: clamp(24px, 6svh, 60px) 20px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       flex: 1;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Profile Avatar */
+    /* Profile Avatar — iOS style with soft glow */
     .avatar {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      padding: 2.5px;
-      background: linear-gradient(145deg, var(--red-bright), rgba(225, 29, 46, 0.2) 55%, rgba(255, 255, 255, 0.12));
-      box-shadow: 0 0 0 1px rgba(225, 29, 46, 0.18), 0 18px 44px -12px var(--red-glow);
-      animation: fadeUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      width: 110px;
+      height: 110px;
+      border-radius: 30px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--red-bright), rgba(225, 29, 46, 0.35) 50%, rgba(255, 255, 255, 0.06));
+      box-shadow:
+        0 0 0 1px rgba(225, 29, 46, 0.25),
+        0 20px 50px -14px var(--red-glow);
+      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .avatar img {
       display: block;
       width: 100%;
       height: 100%;
-      border-radius: 50%;
+      border-radius: 27px;
       object-fit: cover;
       background: #050507;
     }
 
-    /* Live pill */
+    /* Live pill — iOS pill */
     .status-pill {
-      margin-top: 18px;
+      margin-top: 16px;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 4px 11px;
+      gap: 8px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.9px;
-      color: #ffadb4;
-      background: rgba(225, 29, 46, 0.12);
-      border: 1px solid rgba(225, 29, 46, 0.28);
-      animation: fadeUp 0.6s 0.06s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      letter-spacing: 0.8px;
+      color: #ffb3b8;
+      background: rgba(225, 29, 46, 0.10);
+      border: 1px solid rgba(225, 29, 46, 0.25);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      animation: fadeUp 0.7s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .status-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--red-bright);
-      box-shadow: 0 0 8px var(--red-bright);
-      animation: pulse 1.8s ease-in-out infinite;
+      box-shadow: 0 0 10px var(--red-bright);
+      animation: pulse 2s ease-in-out infinite;
     }
 
     h1 {
       margin-top: 14px;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: 2.8px;
+      letter-spacing: -0.5px;
       display: flex;
       align-items: center;
-      gap: 7px;
-      animation: fadeUp 0.6s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      gap: 8px;
+      animation: fadeUp 0.7s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     h1 svg {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       flex-shrink: 0;
     }
 
     .handle {
-      margin-top: 4px;
+      margin-top: 6px;
       font-size: 14px;
       font-weight: 400;
       color: var(--muted);
-      animation: fadeUp 0.6s 0.14s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation: fadeUp 0.7s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .bio {
       margin-top: 12px;
-      max-width: 310px;
-      font-size: 14.5px;
+      max-width: 300px;
+      font-size: 15px;
       font-weight: 400;
-      line-height: 1.55;
-      color: #c8c8d2;
+      line-height: 1.6;
+      color: #d1d1d6;
       text-align: center;
-      animation: fadeUp 0.6s 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation: fadeUp 0.7s 0.20s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .divider {
-      width: 44px;
-      height: 2px;
-      border-radius: 2px;
-      margin: 26px 0;
+      width: 36px;
+      height: 1px;
+      border-radius: 1px;
+      margin: 28px 0;
       background: linear-gradient(90deg, transparent, var(--red), transparent);
-      animation: fadeUp 0.6s 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation: fadeUp 0.7s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    /* Links */
+    /* Links — iOS glass buttons */
     .links {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
     }
 
     .link {
@@ -243,28 +253,29 @@
       align-items: center;
       gap: 14px;
       width: 100%;
-      padding: 12px 16px 12px 12px;
-      border-radius: 18px;
+      padding: 14px 16px 14px 14px;
+      border-radius: 22px;
       text-decoration: none;
       overflow: hidden;
-      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, border-color 0.25s, background 0.25s;
-      animation: fadeUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+      border: 1px solid var(--glass-border);
+      background: var(--surface);
+      backdrop-filter: blur(16px) saturate(1.3);
+      -webkit-backdrop-filter: blur(16px) saturate(1.3);
     }
 
-    .link:nth-child(1) {
-      animation-delay: 0.26s;
-    }
-
-    .link:nth-child(2) {
-      animation-delay: 0.34s;
-    }
+    .link:nth-child(1) { animation-delay: 0.28s; }
+    .link:nth-child(2) { animation-delay: 0.36s; }
 
     .link:hover {
-      transform: translateY(-2px);
+      transform: translateY(-2px) scale(1.005);
+      border-color: var(--glass-border-hover);
+      background: var(--surface-hover);
     }
 
     .link:active {
-      transform: scale(0.985);
+      transform: scale(0.97);
     }
 
     .link:focus-visible,
@@ -275,13 +286,14 @@
 
     .link.primary {
       color: #fff;
-      background: linear-gradient(115deg, #f42437 0%, var(--red) 55%, #a80d1d 100%);
-      border: 1px solid rgba(255, 130, 140, 0.28);
-      box-shadow: 0 14px 32px -12px rgba(225, 29, 46, 0.7);
+      background: linear-gradient(135deg, #f42437 0%, var(--red) 55%, #a80d1d 100%);
+      border: 1px solid rgba(255, 130, 140, 0.35);
+      box-shadow: 0 16px 40px -14px var(--red-glow);
     }
 
     .link.primary:hover {
-      box-shadow: 0 18px 38px -10px rgba(225, 29, 46, 0.85);
+      box-shadow: 0 20px 46px -12px rgba(225, 29, 46, 0.8);
+      transform: translateY(-3px) scale(1.01);
     }
 
     /* Subtle sheen on primary CTA */
@@ -289,51 +301,53 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
-      transform: translateX(-120%);
-      transition: transform 0.65s ease;
+      background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+      transform: translateX(-140%);
+      transition: transform 0.7s ease;
       pointer-events: none;
     }
 
     .link.primary:hover::after {
-      transform: translateX(120%);
+      transform: translateX(140%);
     }
 
     .link.secondary {
       color: var(--ink);
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid var(--glass-border);
     }
 
     .link.secondary:hover {
       background: var(--surface-hover);
-      border-color: var(--line-hover);
-      box-shadow: 0 14px 30px -16px rgba(225, 29, 46, 0.45);
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 12px 28px -14px rgba(225, 29, 46, 0.35);
     }
 
     .ic {
       flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
       display: grid;
       place-items: center;
     }
 
     .primary .ic {
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.25);
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .secondary .ic {
-      background: rgba(225, 29, 46, 0.12);
-      border: 1px solid rgba(225, 29, 46, 0.22);
+      background: rgba(225, 29, 46, 0.10);
+      border: 1px solid rgba(225, 29, 46, 0.25);
       color: var(--red-bright);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
 
     .ic svg {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
     }
 
     .label {
@@ -349,28 +363,30 @@
 
     .label b {
       display: block;
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 600;
-      letter-spacing: 0.5px;
+      letter-spacing: -0.2px;
     }
 
     .tag {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.7px;
-      padding: 2px 6px;
+      letter-spacing: 0.6px;
+      padding: 2px 7px;
       border-radius: 6px;
-      background: rgba(0, 0, 0, 0.26);
+      background: rgba(0, 0, 0, 0.35);
       color: #fff;
       text-transform: uppercase;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
 
     .label small {
       display: block;
-      margin-top: 2px;
+      margin-top: 3px;
       font-size: 12.5px;
       font-weight: 400;
-      color: rgba(255, 255, 255, 0.84);
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .secondary .label small {
@@ -379,9 +395,9 @@
 
     .arrow {
       flex-shrink: 0;
-      width: 18px;
-      height: 18px;
-      opacity: 0.65;
+      width: 19px;
+      height: 19px;
+      opacity: 0.7;
       transition: transform 0.25s, opacity 0.25s;
     }
 
@@ -396,38 +412,40 @@
 
     footer {
       width: 100%;
-      max-width: 420px;
-      padding: 24px 20px 30px;
+      max-width: 380px;
+      padding: 20px 16px 34px;
       font-size: 12px;
       font-weight: 400;
-      color: #848494;
+      color: #6e6e73;
       text-align: center;
-      line-height: 1.7;
+      line-height: 1.6;
     }
 
     footer b {
       color: var(--red-bright);
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 0.4px;
     }
 
-    /* Toast notification */
+    /* Toast notification — iOS style */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 28px;
       left: 50%;
-      transform: translate(-50%, 16px);
-      padding: 10px 16px;
-      border-radius: 12px;
+      transform: translate(-50%, 20px);
+      padding: 12px 20px;
+      border-radius: 16px;
       font-size: 13px;
       font-weight: 500;
       color: var(--ink);
-      background: #1c1c22;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      background: rgba(20, 20, 25, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
     .toast.show {
@@ -438,9 +456,8 @@
     @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(12px);
       }
-
       to {
         opacity: 1;
         transform: none;
@@ -448,16 +465,13 @@
     }
 
     @keyframes pulse {
-
-      0%,
-      100% {
+      0%, 100% {
         opacity: 1;
         transform: scale(1);
       }
-
       50% {
-        opacity: 0.45;
-        transform: scale(0.85);
+        opacity: 0.5;
+        transform: scale(0.88);
       }
     }
 
@@ -487,7 +501,7 @@
     </button>
   </header>
 
-  <main>
+  <div class="card">
     <div class="avatar">
       <img src="avatar-nv.svg" onerror="this.onerror=null;this.src='avatar-nv.jpg';" alt="Logo NEWS VIEW" width="112"
         height="112" fetchpriority="high" decoding="sync" />
@@ -553,7 +567,7 @@
         </svg>
       </a>
     </nav>
-  </main>
+  </div>
 
   <footer>
     Trading mengandung risiko. Kelola dana dengan bijak.<br />
